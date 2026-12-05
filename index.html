@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Escritório de IAs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&display=swap">
+<style>
+:root{--bg:#e9edf4;--fg:#142033;--card:#fff;--mut:#5b677a;--line:#cfd7e3;--acc:#3557e0;--on:#fff;--floor:#f7f9fc;--grid:#e3e8f0;--desk:#dfe5ee;--mon:#2a3550;--table:#ffffff;--tshadow:rgba(30,45,80,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--fg:#e8edf7;--card:#171f31;--mut:#97a4ba;--line:#283248;--acc:#8aa4ff;--on:#0d1220;--floor:#131a2b;--grid:#1b2438;--desk:#222c43;--mon:#0a0f1c;--table:#1d2740;--tshadow:rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#0d1220;--fg:#e8edf7;--card:#171f31;--mut:#97a4ba;--line:#283248;--acc:#8aa4ff;--on:#0d1220;--floor:#131a2b;--grid:#1b2438;--desk:#222c43;--mon:#0a0f1c;--table:#1d2740;--tshadow:rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font:700 24px/1.1 "Sora",system-ui,sans-serif;margin:4px 0 4px;letter-spacing:-.4px}
+.sub{color:var(--mut);margin:0 0 14px}
+.room{position:relative;border-radius:22px;overflow:hidden;background:var(--floor);border:1px solid var(--line);box-shadow:0 18px 40px -22px var(--tshadow)}
+svg{display:block;width:100%;height:auto}
+.nm{font:600 11px "Sora",system-ui,sans-serif;fill:var(--fg);text-anchor:middle}
+.mono{font:700 15px "Sora",system-ui,sans-serif;fill:#fff;text-anchor:middle}
+.tl{font:600 10px "Sora",system-ui,sans-serif;fill:var(--mut);text-anchor:middle}
+.ln{stroke:var(--line);stroke-width:2;stroke-dasharray:3 6;fill:none}
+.ring{opacity:0;transform-box:fill-box;transform-origin:center}
+.talk .ring,.work .ring{opacity:.9;animation:pulse 1.4s ease-out infinite}
+.talk .av,.work .av{transform:translateY(-4px)}
+.av{transition:transform .25s ease}
+.talk .mon,.work .mon{fill:#ffd36b}
+.on-line{stroke:var(--acc);stroke-width:2.5;animation:flow .8s linear infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.ring,.on-line{animation:none!important}}
+#bub{position:absolute;max-width:62%;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -12px var(--tshadow);font-size:13px;line-height:1.35;opacity:0;transition:opacity .2s;pointer-events:none}
+#bub.show{opacity:1}
+#bub b{color:var(--acc)}
+.panel{margin-top:14px;display:grid;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px}
+input[type=text]{flex:1 1 220px}
+input[type=number]{width:96px}
+button{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:9px 12px;background:var(--card)}
+.stat small{display:block;color:var(--mut)}
+.stat strong{font:700 18px "Sora",system-ui,sans-serif}
+#log{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--card);max-height:220px;overflow:auto}
+#log li{padding:8px 12px;border-bottom:1px solid var(--line)}
+#log li:last-child{border-bottom:0}
+.note{color:var(--mut);font-size:13px;margin:0}
+.cb{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.cb input{width:100%}textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+:root:root:root{color-scheme:dark;--bg:#000;--fg:#f2f2f2;--card:#0d0d0d;--mut:#9a9a9a;--line:#232323;--acc:#8aa4ff;--on:#000;--floor:#050505;--grid:#111;--desk:#1b1b1b;--mon:#000;--table:#121212;--tshadow:rgba(0,0,0,.7)}
+</style>
+</head>
+<body>
+<main>
+<h1>Escritório de IAs</h1>
+<p class="sub">As IAs com chave configurada respondem ao vivo. As demais usam falas simuladas.</p>
+
+<div class="room">
+<svg id="svg" viewBox="0 0 480 320" role="img" aria-label="Planta do escritório com cinco IAs sentadas ao redor de uma mesa"></svg>
+<div id="bub"></div>
+</div>
+
+<div class="panel">
+<div class="row">
+<input type="text" id="tema" placeholder="Tema da rodada">
+<button id="go">Iniciar</button>
+</div>
+<ul id="log"></ul>
+<details>
+<summary>Configurações</summary>
+<div id="cfg"></div>
+<div class="row"><button id="sv">Salvar</button><span id="st" class="note"></span></div>
+<p class="note">As chaves ficam só neste navegador. Sem chave, a IA fala em modo simulado. O Manus ainda é simulado.</p>
+</details>
+</div>
+</main>
+
+
+
+<script>
+const A=[
+{id:"claude",n:"Claude",r:"estrutura e código",c:"#f59e0b",x:240,y:236,s:"c"},
+{id:"gpt",n:"ChatGPT",r:"textos e conteúdo",c:"#10b981",x:66,y:70,s:"l"},
+{id:"gemini",n:"Gemini",r:"pesquisa e referências",c:"#3b82f6",x:414,y:70,s:"r"},
+{id:"deepseek",n:"DeepSeek",r:"lógica e custos",c:"#8b5cf6",x:66,y:190,s:"l"},
+{id:"manus",n:"Manus",r:"execução e publicação",c:"#ec4899",x:414,y:190,s:"r"}];
+const $=id=>document.getElementById(id);
+let h='<circle cx="240" cy="134" r="58" fill="var(--tshadow)" opacity=".5"/><circle cx="240" cy="130" r="58" fill="var(--table)" stroke="var(--line)" stroke-width="1.5"/>';
+A.forEach(a=>{
+ h+='<g id="a-'+a.id+'" transform="translate('+a.x+' '+a.y+')">'
+ +'<rect x="-27" y="-27" width="54" height="54" rx="19" fill="var(--desk)"/>'
+ +'<circle class="ring" r="25" fill="none" stroke="'+a.c+'" stroke-width="3"/>'
+ +'<g class="av"><circle r="19" fill="'+a.c+'"/><text class="mono" y="5">'+a.n[0]+'</text></g>'
+ +'<text id="b-'+a.id+'" x="24" y="-18" font-size="16"></text>'
+ +'<text class="nm" y="48">'+a.n+'</text></g>';
+});
+$("svg").innerHTML=h;
+
+
+function setSt(id,st){
+ const g=$("a-"+id);g.classList.remove("talk","work");
+ if(st!=="idle")g.classList.add(st);
+}
+function bub(id,html){
+ const a=A.find(x=>x.id===id),b=$("bub");
+ b.innerHTML=html;
+ b.style.top="40.6%";b.style.left="50%";b.style.right="auto";b.style.width="62%";
+ b.style.transform="translate(-50%,-50%)";b.style.borderLeft="4px solid "+a.c;
+ b.classList.add("show");
+}
+function say(a,text){
+ bub(a.id,"<b>"+a.n+"</b><br>"+text);
+ const li=document.createElement("li");li.innerHTML="<b>"+a.n+"</b> "+text;
+ $("log").appendChild(li);li.scrollIntoView({block:"nearest"});
+}
+/* Ponto de conexão: uma fonte real (API ou webhook) pode chamar office.say() e office.setSt() */
+window.office={say,setSt,bub};
+
+const PROP={
+claude:"organizo em módulos pequenos, começando pelo núcleo.",
+gpt:"escrevo o texto principal e um tom único para tudo.",
+gemini:"reúno três referências e escolho a melhor direção.",
+deepseek:"monto a lógica mais simples que resolve o caso.",
+manus:"executo um primeiro rascunho e publico para testar."};
+const SUG={
+claude:"dividir em módulos independentes ajuda a testar cada parte.",
+gpt:"textos curtos e diretos deixam tudo mais claro.",
+gemini:"vale comparar com um exemplo que já funciona no mercado.",
+deepseek:"reaproveitar o que já existe reduz custo e tempo.",
+manus:"publicar cedo para ver o resultado real."};
+const DEF={claude:"claude-haiku-5-5",gemini:"gemini-flash-latest",deepseek:"deepseek-chat",gpt:"",manus:""};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let CFG={};try{CFG=JSON.parse(localStorage.getItem("esc-ias")||"{}")}catch(e){}
+const cfg=id=>{const c=CFG[id]||{};return{key:c.key||"",model:c.model||DEF[id],fn:c.fn||""}};
+$("cfg").innerHTML=A.map(a=>{const c=cfg(a.id);return '<div class="cb"><b>'+a.n+'</b><input type="password" id="k-'+a.id+'" placeholder="Chave de API" value="'+esc(c.key)+'" autocomplete="off"><input type="text" id="m-'+a.id+'" placeholder="Nome do modelo" value="'+esc(c.model)+'"><textarea id="f-'+a.id+'" rows="2" placeholder="Função no AI Crypto Trader">'+esc(c.fn)+'</textarea><div class="row"><button type="button" data-t="'+a.id+'">Testar conexão</button><span class="note" id="t-'+a.id+'"></span></div></div>'}).join("");
+$("sv").onclick=()=>{
+ A.forEach(a=>{CFG[a.id]={key:$("k-"+a.id).value.trim(),model:$("m-"+a.id).value.trim(),fn:$("f-"+a.id).value.trim()}});
+ try{localStorage.setItem("esc-ias",JSON.stringify(CFG));$("st").textContent="Salvo."}catch(e){$("st").textContent="Não foi possível salvar neste navegador."}
+};
+$("cfg").onclick=async e=>{
+ const id=e.target.dataset&&e.target.dataset.t;if(!id)return;
+ const a=A.find(x=>x.id===id),st=$("t-"+id);
+ CFG[id]={key:$("k-"+id).value.trim(),model:$("m-"+id).value.trim(),fn:$("f-"+id).value.trim()};
+ try{localStorage.setItem("esc-ias",JSON.stringify(CFG))}catch(_){}
+ if(id==="manus"){st.textContent="Manus ainda é simulado.";return}
+ if(!live(a)){st.textContent="Falta a chave ou o modelo.";return}
+ st.textContent="Testando…";
+ try{const r=await ask(a,"Responda apenas com a palavra ok.","Teste de conexão.");st.textContent="Funcionou: "+r.trim().slice(0,40)}
+ catch(err){st.textContent="Falhou: "+(err.message==="Failed to fetch"?"bloqueio do navegador (CORS) ou sem conexão":err.message)}
+};
+async function chk(r){const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||j.error))||("HTTP "+r.status));return j}
+async function ask(a,sys,usr){
+ const c=cfg(a.id),JH={"Content-Type":"application/json"};
+ if(a.id==="gemini"){
+  const j=await chk(await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+c.model+":generateContent?key="+encodeURIComponent(c.key),{method:"POST",headers:JH,body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:usr}]}]})}));
+  return j.candidates[0].content.parts[0].text;
+ }
+ if(a.id==="claude"){
+  const j=await chk(await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{...JH,"x-api-key":c.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:c.model,max_tokens:400,system:sys,messages:[{role:"user",content:usr}]})}));
+  return j.content[0].text;
+ }
+ const url=a.id==="deepseek"?"https://api.deepseek.com/chat/completions":"https://api.openai.com/v1/chat/completions";
+ const j=await chk(await fetch(url,{method:"POST",headers:{...JH,Authorization:"Bearer "+c.key},body:JSON.stringify({model:c.model,messages:[{role:"system",content:sys},{role:"user",content:usr}]})}));
+ return j.choices[0].message.content;
+}
+const live=a=>a.id!=="manus"&&cfg(a.id).key&&cfg(a.id).model;
+const sysOf=a=>"Você é "+a.n+", uma das IAs do projeto AI Crypto Trader. Sua função: "+(cfg(a.id).fn||"não definida")+". Responda em português do Brasil, em no máximo 2 frases, sem rodeios.";
+async function speak(a,usr,sim){
+ if(!live(a))return{t:sim,sim:1};
+ try{return{t:(await ask(a,sysOf(a),usr)).trim()}}
+ catch(e){return{t:sim,sim:1,err:(e.message==="Failed to fetch"?"bloqueio do navegador (CORS) ou sem conexão":e.message)}}
+}
+const note=r=>r.err?" ("+esc("falha: "+r.err+"; usei texto simulado")+")":"";
+function parseV(t){try{const j=JSON.parse(t.replace(/```json|```/g,"").trim());return{ok:/^aprov/i.test(j.voto||""),t:j.texto||""}}catch(e){return{ok:false,t:t}}}
+let busy=false,turn=0;
+
+$("go").onclick=async()=>{
+ if(busy)return;busy=true;$("go").disabled=true;
+ const tema=$("tema").value.trim()||"a próxima etapa do projeto";
+ const o=A[turn++%A.length];
+ $("log").innerHTML="";A.forEach(a=>$("b-"+a.id).textContent="");
+ setSt(o.id,"talk");bub(o.id,"<b>"+o.n+"</b><br>…");
+ const p=await speak(o,"Tema da rodada: "+tema+". Apresente sua proposta ou execução para a sua parte.","Minha proposta: "+PROP[o.id]);
+ say(o,esc(p.t)+note(p));await sleep(2600);setSt(o.id,"idle");
+ const others=A.filter(a=>a!==o);
+ const res=await Promise.all(others.map(a=>speak(a,'Tema: '+tema+'. Proposta de '+o.n+': '+p.t+'\nResponda somente com JSON: {"voto":"aprovo" ou "sugestao","texto":"até 2 frases"}',SUG[a.id])));
+ const sug=[];
+ for(let i=0;i<others.length;i++){
+  const a=others[i],r=res[i],last=i===others.length-1;
+  const v=r.sim?{ok:last,t:last?"Por mim está bom, aprovo.":SUG[a.id]}:parseV(r.t);
+  setSt(a.id,"talk");
+  say(a,(v.ok?esc(v.t||"Aprovo."):"Sugestão: "+esc(v.t))+note(r));
+  $("b-"+a.id).textContent=v.ok?"✓":"💡";
+  if(!v.ok)sug.push(a.n+": "+v.t);
+  await sleep(2200);setSt(a.id,"idle");
+ }
+ setSt(o.id,"talk");bub(o.id,"<b>"+o.n+"</b><br>…");
+ const d=await speak(o,"Tema: "+tema+". Sua proposta: "+p.t+"\nSugestões: "+(sug.join(" | ")||"nenhuma")+"\nDecida o que incorpora, o que adapta e o que mantém. Sua proposta continua sendo a base. Até 3 frases.","Decido incorporar uma sugestão, adaptar outra ao meu jeito e deixar o resto para depois. Minha proposta continua sendo a base.");
+ say(o,esc(d.t)+note(d));await sleep(3000);setSt(o.id,"idle");
+ bub(o.id,"<b>Versão final de "+o.n+" pronta.</b>");
+ busy=false;$("go").disabled=false;
+};
+</script>
